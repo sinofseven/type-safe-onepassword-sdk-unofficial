@@ -1,0 +1,19 @@
+[package]
+name = "type-safe-onepassword-sdk-unofficial-types"
+description = "Typed wire models for the unofficial 1Password Desktop App SDK wrapper"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme = "../../README.md"
+documentation = "https://docs.rs/type-safe-onepassword-sdk-unofficial-types"
+
+[dependencies]
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["std", "serde"] }
+serde.workspace = true
+thiserror.workspace = true
+zeroize = "1.8"
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,1080 @@
+[
+  {
+    "method": "ItemsCreate",
+    "case": "full",
+    "request": {
+      "params": {
+        "category": "Login",
+        "document": {
+          "content": [
+            0,
+            1,
+            65,
+            255
+          ],
+          "name": "fixture"
+        },
+        "fields": [
+          {
+            "details": {
+              "content": {
+                "city": "test",
+                "country": "JP",
+                "state": "test",
+                "street": "test",
+                "zip": "000"
+              },
+              "type": "Address"
+            },
+            "fieldType": "Text",
+            "id": "fixture",
+            "sectionId": "fixture",
+            "title": "fixture",
+            "value": "fixture"
+          }
+        ],
+        "files": [
+          {
+            "content": [
+              0,
+              1,
+              65,
+              255
+            ],
+            "fieldId": "fixture",
+            "name": "fixture",
+            "sectionId": "fixture"
+          }
+        ],
+        "notes": "fixture",
+        "sections": [
+          {
+            "id": "fixture",
+            "title": "fixture"
+          }
+        ],
+        "tags": [
+          "fixture"
+        ],
+        "title": "fixture",
+        "vaultId": "fixture",
+        "websites": [
+          {
+            "autofillBehavior": "AnywhereOnWebsite",
+            "label": "fixture",
+            "url": "fixture"
+          }
+        ]
+      }
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "document": {
+        "id": "fixture",
+        "name": "fixture",
+        "size": 7
+      },
+      "fields": [
+        {
+          "details": {
+            "content": {
+              "city": "test",
+              "country": "JP",
+              "state": "test",
+              "street": "test",
+              "zip": "000"
+            },
+            "type": "Address"
+          },
+          "fieldType": "Text",
+          "id": "fixture",
+          "sectionId": "fixture",
+          "title": "fixture",
+          "value": "fixture"
+        }
+      ],
+      "files": [
+        {
+          "attributes": {
+            "id": "fixture",
+            "name": "fixture",
+            "size": 7
+          },
+          "fieldId": "fixture",
+          "sectionId": "fixture"
+        }
+      ],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [
+        {
+          "id": "fixture",
+          "title": "fixture"
+        }
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture",
+      "version": 7,
+      "websites": [
+        {
+          "autofillBehavior": "AnywhereOnWebsite",
+          "label": "fixture",
+          "url": "fixture"
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsCreate",
+    "case": "minimal",
+    "request": {
+      "params": {
+        "category": "Login",
+        "title": "fixture",
+        "vaultId": "fixture"
+      }
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "fields": [
+        {
+          "fieldType": "Text",
+          "id": "fixture",
+          "title": "fixture",
+          "value": "fixture"
+        }
+      ],
+      "files": [
+        {
+          "attributes": {
+            "id": "fixture",
+            "name": "fixture",
+            "size": 7
+          },
+          "fieldId": "fixture",
+          "sectionId": "fixture"
+        }
+      ],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [
+        {
+          "id": "fixture",
+          "title": "fixture"
+        }
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture",
+      "version": 7,
+      "websites": [
+        {
+          "autofillBehavior": "AnywhereOnWebsite",
+          "label": "fixture",
+          "url": "fixture"
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsCreate",
+    "case": "empty",
+    "request": {
+      "params": {
+        "category": "Login",
+        "document": {
+          "content": [],
+          "name": "fixture"
+        },
+        "fields": [],
+        "files": [],
+        "notes": "fixture",
+        "sections": [],
+        "tags": [],
+        "title": "fixture",
+        "vaultId": "fixture",
+        "websites": []
+      }
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "document": {
+        "id": "fixture",
+        "name": "fixture",
+        "size": 0
+      },
+      "fields": [],
+      "files": [],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [],
+      "tags": [],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture",
+      "version": 0,
+      "websites": []
+    }
+  },
+  {
+    "method": "ItemsCreateAll",
+    "case": "full",
+    "request": {
+      "vault_id": "fixture",
+      "params": [
+        {
+          "category": "Login",
+          "document": {
+            "content": [
+              0,
+              1,
+              65,
+              255
+            ],
+            "name": "fixture"
+          },
+          "fields": [
+            {
+              "details": {
+                "content": {
+                  "city": "test",
+                  "country": "JP",
+                  "state": "test",
+                  "street": "test",
+                  "zip": "000"
+                },
+                "type": "Address"
+              },
+              "fieldType": "Text",
+              "id": "fixture",
+              "sectionId": "fixture",
+              "title": "fixture",
+              "value": "fixture"
+            }
+          ],
+          "files": [
+            {
+              "content": [
+                0,
+                1,
+                65,
+                255
+              ],
+              "fieldId": "fixture",
+              "name": "fixture",
+              "sectionId": "fixture"
+            }
+          ],
+          "notes": "fixture",
+          "sections": [
+            {
+              "id": "fixture",
+              "title": "fixture"
+            }
+          ],
+          "tags": [
+            "fixture"
+          ],
+          "title": "fixture",
+          "vaultId": "fixture",
+          "websites": [
+            {
+              "autofillBehavior": "AnywhereOnWebsite",
+              "label": "fixture",
+              "url": "fixture"
+            }
+          ]
+        }
+      ]
+    },
+    "response": {
+      "individualResponses": [
+        {
+          "content": {
+            "category": "Login",
+            "createdAt": "2026-01-02T03:04:05.123Z",
+            "document": {
+              "id": "fixture",
+              "name": "fixture",
+              "size": 7
+            },
+            "fields": [
+              {
+                "details": {
+                  "content": {
+                    "city": "test",
+                    "country": "JP",
+                    "state": "test",
+                    "street": "test",
+                    "zip": "000"
+                  },
+                  "type": "Address"
+                },
+                "fieldType": "Text",
+                "id": "fixture",
+                "sectionId": "fixture",
+                "title": "fixture",
+                "value": "fixture"
+              }
+            ],
+            "files": [
+              {
+                "attributes": {
+                  "id": "fixture",
+                  "name": "fixture",
+                  "size": 7
+                },
+                "fieldId": "fixture",
+                "sectionId": "fixture"
+              }
+            ],
+            "id": "fixture",
+            "notes": "fixture",
+            "sections": [
+              {
+                "id": "fixture",
+                "title": "fixture"
+              }
+            ],
+            "tags": [
+              "fixture"
+            ],
+            "title": "fixture",
+            "updatedAt": "2026-01-02T03:04:05.123Z",
+            "vaultId": "fixture",
+            "version": 7,
+            "websites": [
+              {
+                "autofillBehavior": "AnywhereOnWebsite",
+                "label": "fixture",
+                "url": "fixture"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsCreateAll",
+    "case": "minimal",
+    "request": {
+      "vault_id": "fixture",
+      "params": [
+        {
+          "category": "Login",
+          "title": "fixture",
+          "vaultId": "fixture"
+        }
+      ]
+    },
+    "response": {
+      "individualResponses": [
+        {
+          "error": {
+            "message": "synthetic error",
+            "type": "internal"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsCreateAll",
+    "case": "empty",
+    "request": {
+      "vault_id": "fixture",
+      "params": []
+    },
+    "response": {
+      "individualResponses": []
+    }
+  },
+  {
+    "method": "ItemsDeleteAll",
+    "case": "full",
+    "request": {
+      "vault_id": "fixture",
+      "item_ids": [
+        "fixture"
+      ]
+    },
+    "response": {
+      "individualResponses": {
+        "fixture": {
+          "content": {}
+        }
+      }
+    }
+  },
+  {
+    "method": "ItemsDeleteAll",
+    "case": "minimal",
+    "request": {
+      "vault_id": "fixture",
+      "item_ids": [
+        "fixture"
+      ]
+    },
+    "response": {
+      "individualResponses": {
+        "fixture": {
+          "error": {
+            "message": "synthetic error",
+            "type": "internal"
+          }
+        }
+      }
+    }
+  },
+  {
+    "method": "ItemsDeleteAll",
+    "case": "empty",
+    "request": {
+      "vault_id": "fixture",
+      "item_ids": []
+    },
+    "response": {
+      "individualResponses": {}
+    }
+  },
+  {
+    "method": "ItemsGet",
+    "case": "full",
+    "request": {
+      "vault_id": "fixture-vault",
+      "item_id": "fixture"
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "document": {
+        "id": "fixture",
+        "name": "fixture",
+        "size": 7
+      },
+      "fields": [
+        {
+          "details": {
+            "content": {
+              "city": "test",
+              "country": "JP",
+              "state": "test",
+              "street": "test",
+              "zip": "000"
+            },
+            "type": "Address"
+          },
+          "fieldType": "Text",
+          "id": "fixture",
+          "sectionId": "fixture",
+          "title": "fixture",
+          "value": "fixture"
+        }
+      ],
+      "files": [
+        {
+          "attributes": {
+            "id": "fixture",
+            "name": "fixture",
+            "size": 7
+          },
+          "fieldId": "fixture",
+          "sectionId": "fixture"
+        }
+      ],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [
+        {
+          "id": "fixture",
+          "title": "fixture"
+        }
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture-vault",
+      "version": 7,
+      "websites": [
+        {
+          "autofillBehavior": "AnywhereOnWebsite",
+          "label": "fixture",
+          "url": "fixture"
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsGet",
+    "case": "minimal",
+    "request": {
+      "vault_id": "fixture-vault",
+      "item_id": "fixture"
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "fields": [
+        {
+          "fieldType": "Text",
+          "id": "fixture",
+          "title": "fixture",
+          "value": "fixture"
+        }
+      ],
+      "files": [
+        {
+          "attributes": {
+            "id": "fixture",
+            "name": "fixture",
+            "size": 7
+          },
+          "fieldId": "fixture",
+          "sectionId": "fixture"
+        }
+      ],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [
+        {
+          "id": "fixture",
+          "title": "fixture"
+        }
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture-vault",
+      "version": 7,
+      "websites": [
+        {
+          "autofillBehavior": "AnywhereOnWebsite",
+          "label": "fixture",
+          "url": "fixture"
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsGet",
+    "case": "empty",
+    "request": {
+      "vault_id": "fixture-vault",
+      "item_id": "fixture"
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "document": {
+        "id": "fixture",
+        "name": "fixture",
+        "size": 0
+      },
+      "fields": [],
+      "files": [],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [],
+      "tags": [],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture-vault",
+      "version": 0,
+      "websites": []
+    }
+  },
+  {
+    "method": "ItemsGetAll",
+    "case": "full",
+    "request": {
+      "vault_id": "fixture",
+      "item_ids": [
+        "fixture"
+      ]
+    },
+    "response": {
+      "individualResponses": [
+        {
+          "content": {
+            "category": "Login",
+            "createdAt": "2026-01-02T03:04:05.123Z",
+            "document": {
+              "id": "fixture",
+              "name": "fixture",
+              "size": 7
+            },
+            "fields": [
+              {
+                "details": {
+                  "content": {
+                    "city": "test",
+                    "country": "JP",
+                    "state": "test",
+                    "street": "test",
+                    "zip": "000"
+                  },
+                  "type": "Address"
+                },
+                "fieldType": "Text",
+                "id": "fixture",
+                "sectionId": "fixture",
+                "title": "fixture",
+                "value": "fixture"
+              }
+            ],
+            "files": [
+              {
+                "attributes": {
+                  "id": "fixture",
+                  "name": "fixture",
+                  "size": 7
+                },
+                "fieldId": "fixture",
+                "sectionId": "fixture"
+              }
+            ],
+            "id": "fixture",
+            "notes": "fixture",
+            "sections": [
+              {
+                "id": "fixture",
+                "title": "fixture"
+              }
+            ],
+            "tags": [
+              "fixture"
+            ],
+            "title": "fixture",
+            "updatedAt": "2026-01-02T03:04:05.123Z",
+            "vaultId": "fixture",
+            "version": 7,
+            "websites": [
+              {
+                "autofillBehavior": "AnywhereOnWebsite",
+                "label": "fixture",
+                "url": "fixture"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsGetAll",
+    "case": "minimal",
+    "request": {
+      "vault_id": "fixture",
+      "item_ids": [
+        "fixture"
+      ]
+    },
+    "response": {
+      "individualResponses": [
+        {
+          "error": {
+            "message": "synthetic error",
+            "type": "internal"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsGetAll",
+    "case": "empty",
+    "request": {
+      "vault_id": "fixture",
+      "item_ids": []
+    },
+    "response": {
+      "individualResponses": []
+    }
+  },
+  {
+    "method": "ItemsList",
+    "case": "minimal",
+    "request": {
+      "vault_id": "fixture",
+      "filters": []
+    },
+    "response": [
+      {
+        "category": "Login",
+        "createdAt": "2026-01-02T03:04:05.123Z",
+        "id": "fixture",
+        "state": "active",
+        "tags": [
+          "fixture"
+        ],
+        "title": "fixture",
+        "updatedAt": "2026-01-02T03:04:05.123Z",
+        "vaultId": "fixture",
+        "websites": [
+          {
+            "autofillBehavior": "AnywhereOnWebsite",
+            "label": "fixture",
+            "url": "fixture"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "ItemsList",
+    "case": "empty",
+    "request": {
+      "vault_id": "fixture",
+      "filters": [
+        {
+          "content": {
+            "active": true,
+            "archived": false
+          },
+          "type": "ByState"
+        }
+      ]
+    },
+    "response": []
+  },
+  {
+    "method": "ItemsPut",
+    "case": "full",
+    "request": {
+      "item": {
+        "category": "Login",
+        "createdAt": "2026-01-02T03:04:05.123Z",
+        "document": {
+          "id": "fixture",
+          "name": "fixture",
+          "size": 7
+        },
+        "fields": [
+          {
+            "details": {
+              "content": {
+                "city": "test",
+                "country": "JP",
+                "state": "test",
+                "street": "test",
+                "zip": "000"
+              },
+              "type": "Address"
+            },
+            "fieldType": "Text",
+            "id": "fixture",
+            "sectionId": "fixture",
+            "title": "fixture",
+            "value": "fixture"
+          }
+        ],
+        "files": [
+          {
+            "attributes": {
+              "id": "fixture",
+              "name": "fixture",
+              "size": 7
+            },
+            "fieldId": "fixture",
+            "sectionId": "fixture"
+          }
+        ],
+        "id": "fixture",
+        "notes": "fixture",
+        "sections": [
+          {
+            "id": "fixture",
+            "title": "fixture"
+          }
+        ],
+        "tags": [
+          "fixture"
+        ],
+        "title": "fixture",
+        "updatedAt": "2026-01-02T03:04:05.123Z",
+        "vaultId": "fixture",
+        "version": 7,
+        "websites": [
+          {
+            "autofillBehavior": "AnywhereOnWebsite",
+            "label": "fixture",
+            "url": "fixture"
+          }
+        ]
+      }
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "document": {
+        "id": "fixture",
+        "name": "fixture",
+        "size": 7
+      },
+      "fields": [
+        {
+          "details": {
+            "content": {
+              "city": "test",
+              "country": "JP",
+              "state": "test",
+              "street": "test",
+              "zip": "000"
+            },
+            "type": "Address"
+          },
+          "fieldType": "Text",
+          "id": "fixture",
+          "sectionId": "fixture",
+          "title": "fixture",
+          "value": "fixture"
+        }
+      ],
+      "files": [
+        {
+          "attributes": {
+            "id": "fixture",
+            "name": "fixture",
+            "size": 7
+          },
+          "fieldId": "fixture",
+          "sectionId": "fixture"
+        }
+      ],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [
+        {
+          "id": "fixture",
+          "title": "fixture"
+        }
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture",
+      "version": 7,
+      "websites": [
+        {
+          "autofillBehavior": "AnywhereOnWebsite",
+          "label": "fixture",
+          "url": "fixture"
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsPut",
+    "case": "minimal",
+    "request": {
+      "item": {
+        "category": "Login",
+        "createdAt": "2026-01-02T03:04:05.123Z",
+        "fields": [
+          {
+            "fieldType": "Text",
+            "id": "fixture",
+            "title": "fixture",
+            "value": "fixture"
+          }
+        ],
+        "files": [
+          {
+            "attributes": {
+              "id": "fixture",
+              "name": "fixture",
+              "size": 7
+            },
+            "fieldId": "fixture",
+            "sectionId": "fixture"
+          }
+        ],
+        "id": "fixture",
+        "notes": "fixture",
+        "sections": [
+          {
+            "id": "fixture",
+            "title": "fixture"
+          }
+        ],
+        "tags": [
+          "fixture"
+        ],
+        "title": "fixture",
+        "updatedAt": "2026-01-02T03:04:05.123Z",
+        "vaultId": "fixture",
+        "version": 7,
+        "websites": [
+          {
+            "autofillBehavior": "AnywhereOnWebsite",
+            "label": "fixture",
+            "url": "fixture"
+          }
+        ]
+      }
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "fields": [
+        {
+          "fieldType": "Text",
+          "id": "fixture",
+          "title": "fixture",
+          "value": "fixture"
+        }
+      ],
+      "files": [
+        {
+          "attributes": {
+            "id": "fixture",
+            "name": "fixture",
+            "size": 7
+          },
+          "fieldId": "fixture",
+          "sectionId": "fixture"
+        }
+      ],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [
+        {
+          "id": "fixture",
+          "title": "fixture"
+        }
+      ],
+      "tags": [
+        "fixture"
+      ],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture",
+      "version": 7,
+      "websites": [
+        {
+          "autofillBehavior": "AnywhereOnWebsite",
+          "label": "fixture",
+          "url": "fixture"
+        }
+      ]
+    }
+  },
+  {
+    "method": "ItemsPut",
+    "case": "empty",
+    "request": {
+      "item": {
+        "category": "Login",
+        "createdAt": "2026-01-02T03:04:05.123Z",
+        "document": {
+          "id": "fixture",
+          "name": "fixture",
+          "size": 0
+        },
+        "fields": [],
+        "files": [],
+        "id": "fixture",
+        "notes": "fixture",
+        "sections": [],
+        "tags": [],
+        "title": "fixture",
+        "updatedAt": "2026-01-02T03:04:05.123Z",
+        "vaultId": "fixture",
+        "version": 0,
+        "websites": []
+      }
+    },
+    "response": {
+      "category": "Login",
+      "createdAt": "2026-01-02T03:04:05.123Z",
+      "document": {
+        "id": "fixture",
+        "name": "fixture",
+        "size": 0
+      },
+      "fields": [],
+      "files": [],
+      "id": "fixture",
+      "notes": "fixture",
+      "sections": [],
+      "tags": [],
+      "title": "fixture",
+      "updatedAt": "2026-01-02T03:04:05.123Z",
+      "vaultId": "fixture",
+      "version": 0,
+      "websites": []
+    }
+  },
+  {
+    "method": "VaultsList",
+    "case": "minimal",
+    "request": {},
+    "response": [
+      {
+        "activeItemCount": 7,
+        "attributeVersion": 7,
+        "contentVersion": 7,
+        "createdAt": "2026-01-02T03:04:05.123Z",
+        "description": "fixture",
+        "id": "fixture",
+        "title": "fixture",
+        "updatedAt": "2026-01-02T03:04:05.123Z",
+        "vaultType": "personal"
+      }
+    ]
+  },
+  {
+    "method": "VaultsList",
+    "case": "empty",
+    "request": {
+      "params": {
+        "decryptDetails": false
+      }
+    },
+    "response": []
+  },
+  {
+    "method": "VaultsGet",
+    "case": "full",
+    "request": {
+      "vault_id": "fixture",
+      "vault_params": {
+        "accessors": true
+      }
+    },
+    "response": {
+      "access": [
+        {
+          "accessorType": "user",
+          "accessorUuid": "fixture",
+          "permissions": 7,
+          "vaultUuid": "fixture"
+        }
+      ],
+      "activeItemCount": 7,
+      "attributeVersion": 7,
+      "contentVersion": 7,
+      "description": "fixture",
+      "id": "fixture",
+      "title": "fixture",
+      "vaultType": "personal"
+    }
+  }
+]
