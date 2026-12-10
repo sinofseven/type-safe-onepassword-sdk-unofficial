@@ -11,7 +11,7 @@ documentation = "https://docs.rs/type-safe-onepassword-sdk-unofficial"
 
 [dependencies]
 onepassword-sdk-unofficial = "=0.3.1"
-type-safe-onepassword-sdk-unofficial-types = { version = "0.3.1", path = "../type-safe-onepassword-sdk-unofficial-types" }
+type-safe-onepassword-sdk-unofficial-types = { version = "0.3.1-rev.1", path = "../type-safe-onepassword-sdk-unofficial-types" }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

@@ -11,13 +11,13 @@ The wrapper provides typed IDs, validated secret references, and Serde models. I
 Both crates require Rust 1.88 or later. To connect to the 1Password Desktop App on macOS or Linux, add the SDK crate from crates.io. Run this from your application directory.
 
 ```sh
-cargo add type-safe-onepassword-sdk-unofficial
+cargo add type-safe-onepassword-sdk-unofficial@0.3.1-rev.1
 ```
 
 The SDK crate re-exports the types. For typed IDs, secret references, or Serde models on their own, add the types crate. It works independently of the Desktop App and the upstream SDK.
 
 ```sh
-cargo add type-safe-onepassword-sdk-unofficial-types
+cargo add type-safe-onepassword-sdk-unofficial-types@0.3.1-rev.1
 ```
 
 ## Resolve a secret

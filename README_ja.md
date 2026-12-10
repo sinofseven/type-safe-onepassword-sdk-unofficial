@@ -11,13 +11,13 @@
 両クレートとも Rust 1.88 以降が必要です。macOS または Linux で 1Password Desktop App に接続する場合は、アプリケーションのディレクトリで次のコマンドを実行し、crates.io から SDK クレートを追加します。
 
 ```sh
-cargo add type-safe-onepassword-sdk-unofficial
+cargo add type-safe-onepassword-sdk-unofficial@0.3.1-rev.1
 ```
 
 SDK クレートは型を再エクスポートします。型付き ID、シークレット参照、Serde モデルだけを使う場合は、型クレートを追加します。型クレートは Desktop App や上流 SDK から独立して使えます。
 
 ```sh
-cargo add type-safe-onepassword-sdk-unofficial-types
+cargo add type-safe-onepassword-sdk-unofficial-types@0.3.1-rev.1
 ```
 
 ## シークレットを読み取る
