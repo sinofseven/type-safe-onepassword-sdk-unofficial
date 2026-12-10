@@ -1,6 +1,6 @@
 # type-safe-onepassword-sdk-unofficial
 
-[日本語](README_ja.md)
+[日本語](https://github.com/sinofseven/type-safe-onepassword-sdk-unofficial/blob/master/README_ja.md)
 
 **A type-safe Rust wrapper around `onepassword-sdk-unofficial`, the unofficial Rust SDK for 1Password.** This third-party project adds a synchronous API for resolving secrets, managing items, and listing vaults through the 1Password Desktop App. [Upstream SDK on GitHub](https://github.com/opz-rs/onepassword-sdk-unofficial)
 
@@ -70,7 +70,7 @@ The wrapper targets Desktop App integration on macOS and Linux. Its synchronous 
 
 The workspace was built with the crates.io version of the upstream SDK on macOS arm64. Authenticated Desktop App behavior on macOS and Linux, and local execution on Linux, remain unverified.
 
-See the [SDK compatibility guide (Japanese)](docs/sdk-compatibility.md) for the synthetic Go and JavaScript wire fixtures, upstream SDK checks, and manual Desktop App tests.
+See the [SDK compatibility guide (Japanese)](https://github.com/sinofseven/type-safe-onepassword-sdk-unofficial/blob/master/docs/sdk-compatibility.md) for the synthetic Go and JavaScript wire fixtures, upstream SDK checks, and manual Desktop App tests.
 
 ## License
 

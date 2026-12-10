@@ -1,6 +1,22 @@
 name: Rust SDK CI
 
-on: [ push, pull_request ]
+on:
+  push:
+    paths:
+      - '.github/workflows/ci.yml'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'crates/**'
+      - 'tools/wire/**'
+      - '!**/README*.md'
+  pull_request:
+    paths:
+      - '.github/workflows/ci.yml'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'crates/**'
+      - 'tools/wire/**'
+      - '!**/README*.md'
 
 jobs:
   check:
