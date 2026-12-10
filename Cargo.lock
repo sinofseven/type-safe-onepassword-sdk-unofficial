@@ -156,7 +156,7 @@ dependencies = [
 
 [[package]]
 name = "type-safe-onepassword-sdk-unofficial"
-version = "0.1.0"
+version = "0.3.1"
 dependencies = [
  "onepassword-sdk-unofficial",
  "serde",
@@ -167,7 +167,7 @@ dependencies = [
 
 [[package]]
 name = "type-safe-onepassword-sdk-unofficial-types"
-version = "0.1.0"
+version = "0.3.1"
 dependencies = [
  "base64",
  "chrono",

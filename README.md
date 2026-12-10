@@ -1,36 +1,35 @@
 # type-safe-onepassword-sdk-unofficial
 
-1Password Desktop App と連携する Rust ライブラリです。サードパーティー製の型安全なラッパーで、認証、IPC、FFI、セッション管理には非公式の [onepassword-sdk-unofficial](https://github.com/opz-rs/onepassword-sdk-unofficial) を使います。1Password 公式 SDK とは独立したプロジェクトです。
+[日本語](README_ja.md)
 
-## インストール
+**A type-safe Rust wrapper around `onepassword-sdk-unofficial`, the unofficial Rust SDK for 1Password.** This third-party project adds a synchronous API for resolving secrets, managing items, and listing vaults through the 1Password Desktop App. [Upstream SDK on GitHub](https://github.com/opz-rs/onepassword-sdk-unofficial)
 
-macOS または Linux で 1Password Desktop App に接続するアプリには SDK クレートを追加します。型付き ID、シークレット参照、Serde モデルも SDK から利用できます。 [SDK の API リファレンス](https://docs.rs/type-safe-onepassword-sdk-unofficial)
+The wrapper provides typed IDs, validated secret references, and Serde models. It delegates Desktop App authentication, session management, IPC, and FFI to `onepassword-sdk-unofficial` (pinned to version `0.3.1`).
 
-```bash
+## Installation
+
+Both crates require Rust 1.88 or later. To connect to the 1Password Desktop App on macOS or Linux, add the SDK crate from crates.io. Run this from your application directory.
+
+```sh
 cargo add type-safe-onepassword-sdk-unofficial
 ```
 
-Desktop App との接続が不要で、型や JSON の読み書きだけを使う場合は型クレートを追加します。 [型クレートの API リファレンス](https://docs.rs/type-safe-onepassword-sdk-unofficial-types)
+The SDK crate re-exports the types. For typed IDs, secret references, or Serde models on their own, add the types crate. It works independently of the Desktop App and the upstream SDK.
 
-```bash
+```sh
 cargo add type-safe-onepassword-sdk-unofficial-types
 ```
 
-```rust
-use type_safe_onepassword_sdk_unofficial_types::SecretReference;
+## Resolve a secret
 
-let reference: SecretReference = "op://ExampleVault/ExampleItem/password".parse()?;
+1. Sign in to the 1Password Desktop App and unlock it.
+2. Enable **Settings → Developer → Integrate with the 1Password SDKs → Integrate with other apps**. [1Password Desktop App setup](https://pkg.go.dev/github.com/1password/onepassword-sdk-go@v0.5.0#readme-option-1-1password-desktop-app)
+3. Set `OP_SDK_ACCOUNT` to the account identifier recognized by the Desktop App, such as `my.1password.com`. On the field you want to read, select **Copy Secret Reference** and set `OP_SDK_REFERENCE` to the resulting `op://` reference.
+4. Run the example from this repository and approve the access prompt in the Desktop App.
+
+```sh
+cargo run -p type-safe-onepassword-sdk-unofficial --example resolve
 ```
-
-## Desktop App の設定
-
-1. 1Password Desktop App にサインインしてロックを解除します。
-2. **Settings → Developer → Integrate with the 1Password SDKs → Integrate with other apps** を有効にします。
-3. 対象のアカウントを指定し、Desktop App のプロンプトでアクセスを承認します。参照は対象フィールドの **Copy Secret Reference** から取得できます。[Desktop App 連携手順](https://pkg.go.dev/github.com/1password/onepassword-sdk-go@v0.5.0)
-
-## Desktop App からシークレットを読み取る
-
-`OP_SDK_ACCOUNT` に連携するアカウントの識別子を、`OP_SDK_REFERENCE` に **Copy Secret Reference** で取得した参照を設定して実行します。
 
 ```rust
 use type_safe_onepassword_sdk_unofficial::{Client, SecretReference};
@@ -40,8 +39,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let reference: SecretReference = std::env::var("OP_SDK_REFERENCE")?.parse()?;
 
     let mut client = Client::builder(account)
-        .integration_name("my-rust-app")
-        .integration_version("0.1.0")
+        .integration_name("Rust SDK example")
         .build()?;
 
     let _secret = client.secrets().resolve(&reference)?;
@@ -49,30 +47,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`SecretString::expose_secret()` は利用時にだけ平文を借用します。クライアントを保持すると同じセッションを再利用できます。期限切れ時の一度の再認証と再試行、Drop 時の解放は上流 SDK が管理します。
+Keep the same `Client` for multiple calls to reuse its session. Call `SecretString::expose_secret()` when you need to borrow the plaintext.
 
-## 対応 API
+## API
 
-| ハンドル | メソッド |
-|---|---|
+| Handle | Methods |
+| --- | --- |
 | `client.secrets()` | `resolve`, `resolve_all` |
 | `client.items()` | `list`, `get`, `get_all`, `create`, `create_all`, `put`, `delete`, `delete_all`, `archive` |
 | `client.vaults()` | `list` |
 
-- `VaultId`、`ItemId` などで異なる ID の取り違えをコンパイル時に防ぎます。ID は不透明な文字列です。`SecretReference` はスキーム、セグメント、サイズをローカルで検査します。照合やアクセス権のチェックは Desktop App が行います。
-- `ItemCreateParams` と読み取り・全置換用 `Item` を使い分けます。アイテムのバッチ応答には各結果とエラー分類が残ります。上流の `resolve_all` は、個別の解決が失敗すると一括エラーを返します。
-- `SecretString` と `SecretBytes` は Debug をマスクし、保持バッファを破棄時に消去します。Serde でアイテムや作成パラメーターをシリアライズすると、平文を含む wire データが生成されます。FFI の安全性と上流の JSON・IPC バッファの扱いは依存 SDK に委譲しています。
+- `VaultId` and `ItemId` prevent accidental ID mix-ups at compile time. `SecretReference` validates the reference format locally. The Desktop App resolves references and checks permissions.
+- Use `ItemCreateParams` to create an item and `Item` to read or fully replace one. Item batch responses retain per-item results and error categories. `resolve_all` returns a single error if any reference fails to resolve.
+- `SecretString` and `SecretBytes` redact their `Debug` output and zeroize the buffers they own on drop. Serializing items or creation parameters with Serde can produce plaintext secret values.
+- If a write returns a model conversion error, check the item's state before retrying. The write may already have succeeded.
 
-## 対応環境と制限
+Generate the API documentation for both crates with `cargo doc --workspace --no-deps --open`.
 
-両クレートとも Rust 1.88 以降を対象とします。SDK の Desktop App 接続は macOS と Linux 向けです。macOS arm64 で crates.io 版の上流 SDK を使ったビルドを確認済みです。両 OS の Desktop App 認証済み動作と Linux 上のローカル実行は未確認です。Windows 用の Desktop App transport、Service Account、Wasm バックエンドは対象外です。
+## Platform support and compatibility
 
-メソッドは同期 API です。macOS / Linux のクライアントはスレッド間で移動・共有できません。アイテム一覧のフィルター、Vault 一覧のオプション、ファイル専用 API、任意の Core API 呼び出しは上流 0.3.1 の公開インターフェースにありません。書き込み後に型変換エラーが返った場合は、アイテムの実状態を確認してから再試行してください。
+The wrapper targets Desktop App integration on macOS and Linux. Its synchronous client stays on the thread where it was created. Windows transport, Service Accounts, and WebAssembly are outside the supported scope. The upstream `0.3.1` public API provides no item list filters, vault list options, dedicated file API, or arbitrary Core API calls.
 
-## 互換性テスト
+The workspace was built with the crates.io version of the upstream SDK on macOS arm64. Authenticated Desktop App behavior on macOS and Linux, and local execution on Linux, remain unverified.
 
-認証不要の Go・JavaScript 合成フィクスチャの再生成方法、Rust の上流 SDK を含む検証手順、Desktop App 実機テストの実行方法は [互換性テストの手順](docs/sdk-compatibility.md) を参照してください。
+See the [SDK compatibility guide (Japanese)](docs/sdk-compatibility.md) for the synthetic Go and JavaScript wire fixtures, upstream SDK checks, and manual Desktop App tests.
 
-## ライセンス
+## License
 
-MIT License。
+[MIT](LICENSE)
