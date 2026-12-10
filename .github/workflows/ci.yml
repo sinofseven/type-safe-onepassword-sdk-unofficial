@@ -5,6 +5,7 @@ on: [push, pull_request]
 jobs:
   check:
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
         rust: [stable, "1.88"]
@@ -12,14 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
+        id: toolchain
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt, clippy
       - run: cargo fmt --all -- --check
         if: matrix.rust == 'stable'
       - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
       - run: cargo test --workspace --all-features
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
       - run: cargo doc --workspace --no-deps
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
 
   wire-compatibility:
     runs-on: ubuntu-latest
@@ -33,5 +38,7 @@ jobs:
         with:
           node-version: '24'
       - uses: dtolnay/rust-toolchain@stable
+        id: toolchain
       - run: python3 tools/wire/regenerate.py --check
       - run: python3 -B tools/wire/check_upstream.py
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
